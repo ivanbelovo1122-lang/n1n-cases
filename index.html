@@ -118,6 +118,7 @@ p{margin:0}
 .tag--concept{color:var(--violet); border-color:rgba(143,124,255,.4); background:rgba(143,124,255,.08)}
 .case h3{font-size:clamp(20px,3.4vw,26px); max-width:34ch}
 .case__client{margin-top:9px; font-size:14px; color:var(--soft)}
+.tag--plat{color:var(--acc); border-color:var(--acc); background:transparent}
 
 /* диалог с ботом */
 .chat{margin-top:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-2); overflow:hidden}
@@ -214,6 +215,7 @@ p{margin:0}
     </a>
     <nav class="hdr__nav" aria-label="Разделы">
       <a href="#cases">Кейсы</a>
+      <a href="#platforms">Платформы</a>
       <a href="#how">Как работаю</a>
       <a href="#contact">Контакты</a>
     </nav>
@@ -236,7 +238,7 @@ p{margin:0}
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="stat__n">7</div><div class="stat__l">проектов в проде и на стендах</div></div>
+      <div class="stat"><div class="stat__n">8</div><div class="stat__l">проектов в проде и на стендах</div></div>
       <div class="stat"><div class="stat__n">3 696</div><div class="stat__l">вакансий обработано за один прогон бота</div></div>
       <div class="stat"><div class="stat__n">85</div><div class="stat__l">позиций каталога распарсено автоматически</div></div>
       <div class="stat"><div class="stat__n">2 сек</div><div class="stat__l">от заявки до сообщения в Telegram</div></div>
@@ -265,6 +267,7 @@ p{margin:0}
       <article class="case case--gold" data-type="web">
         <div class="case__top">
           <span class="case__num">01</span>
+          <span class="tag tag--plat">своя вёрстка</span>
           <span class="tag tag--live">в проде</span>
           <span class="tag">сайт + реклама</span>
         </div>
@@ -307,6 +310,7 @@ p{margin:0}
       <article class="case case--emerald" data-type="web">
         <div class="case__top">
           <span class="case__num">02</span>
+          <span class="tag tag--plat">своя вёрстка</span>
           <span class="tag tag--live">в проде</span>
           <span class="tag">свой продукт</span>
         </div>
@@ -362,6 +366,7 @@ p{margin:0}
       <article class="case case--violet" data-type="web">
         <div class="case__top">
           <span class="case__num">03</span>
+          <span class="tag tag--plat">своя вёрстка</span>
           <span class="tag tag--concept">концепт</span>
           <span class="tag">парсинг + LLM</span>
         </div>
@@ -416,10 +421,54 @@ p{margin:0}
         <ul class="stack"><li>Python</li><li>Node / Express</li><li>LLM API</li><li>Docker</li><li>Яндекс.Метрика</li></ul>
       </article>
 
-      <!-- 04 CRM -->
-      <article class="case case--emerald" data-type="auto">
+
+      <!-- 04 магазин на WordPress -->
+      <article class="case case--violet" data-type="web">
         <div class="case__top">
           <span class="case__num">04</span>
+          <span class="tag tag--plat">WordPress + WooCommerce</span>
+          <span class="tag tag--concept">концепт</span>
+          <span class="tag">массовый импорт</span>
+        </div>
+        <h3>81 товар в магазине, залитый скриптом за вечер, а не руками за неделю</h3>
+        <p class="case__client">Производитель альпснаряжения и СИЗ · продолжение того же концепта</p>
+
+        <figure class="shot">
+          <div class="shot__bar" aria-hidden="true">
+            <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+            <span class="shot__url">WordPress + WooCommerce · демо-стенд</span>
+          </div>
+          <button class="shot__view" type="button" data-full="img/wpshop.webp" aria-label="Открыть скриншот магазина крупнее">
+            <img src="img/wpshop.webp" width="1180" height="802" alt="Витрина магазина на WooCommerce: заголовок «Магазин», счётчик «Отображение 1–16 из 81» и сетка карточек товаров с ценами" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="shot__cap">Счётчик «1–16 из 81» — это и есть результат импорта. Название заказчика с шапки убрано.</figcaption>
+        </figure>
+
+        <div class="qa">
+          <div class="qa__item">
+            <div class="qa__k">Задача</div>
+            <p class="qa__v">Показать не макет витрины, а работающий магазин: с категориями, карточками, ценами и корзиной. Забивать 81 позицию через админку — это неделя кликов и гарантированные опечатки.</p>
+          </div>
+          <div class="qa__item">
+            <div class="qa__k">Сделал</div>
+            <p class="qa__v">Развернул <strong>WordPress с WooCommerce в Docker</strong> за обратным прокси, настроил адреса и HTTPS. Каталог, собранный парсером, залил <strong>массовым импортом</strong>: товары, цены, категории, изображения и характеристики. Тему подогнал под фирменный тёмный стиль.</p>
+          </div>
+          <div class="qa__item">
+            <div class="qa__k">Итог</div>
+            <p class="qa__v">Магазин на 81 позицию собран за вечер. Тот же скрипт повторно зальёт обновлённый прайс — переносить каталог между площадками стало рутинной операцией, а не проектом.</p>
+          </div>
+        </div>
+        <div class="flow" aria-label="Схема импорта">
+          <span>сайт клиента</span><i>→</i><span>парсер</span><i>→</i><span>JSON каталога</span><i>→</i><span>импорт в WooCommerce</span><i>→</i><span>витрина</span>
+        </div>
+        <ul class="stack"><li>WordPress</li><li>WooCommerce</li><li>WP-CLI</li><li>Python</li><li>Docker</li><li>Traefik</li></ul>
+      </article>
+
+      <!-- 05 CRM -->
+      <article class="case case--emerald" data-type="auto">
+        <div class="case__top">
+          <span class="case__num">05</span>
+          <span class="tag tag--plat">Node.js</span>
           <span class="tag tag--live">в проде</span>
           <span class="tag">своя разработка</span>
         </div>
@@ -445,10 +494,11 @@ p{margin:0}
         <ul class="stack"><li>Node.js</li><li>node:sqlite</li><li>REST API</li><li>Docker</li><li>Traefik</li></ul>
       </article>
 
-      <!-- 05 бот-радар -->
+      <!-- 06 бот-радар -->
       <article class="case case--cyan" data-type="bot">
         <div class="case__top">
-          <span class="case__num">05</span>
+          <span class="case__num">06</span>
+          <span class="tag tag--plat">Node.js</span>
           <span class="tag tag--live">в проде</span>
           <span class="tag">LLM</span>
         </div>
@@ -474,10 +524,11 @@ p{margin:0}
         <ul class="stack"><li>Node.js</li><li>Telegraf</li><li>PM2</li><li>LLM API</li><li>фоновые задачи</li></ul>
       </article>
 
-      <!-- 06 завод -->
+      <!-- 07 завод -->
       <article class="case case--gold" data-type="bot">
         <div class="case__top">
-          <span class="case__num">06</span>
+          <span class="case__num">07</span>
+          <span class="tag tag--plat">1С-Битрикс</span>
           <span class="tag tag--demo">демо у клиента</span>
           <span class="tag">B2B</span>
         </div>
@@ -521,10 +572,11 @@ p{margin:0}
         <ul class="stack"><li>Node.js</li><li>LLM API</li><li>Битрикс</li><li>Docker</li></ul>
       </article>
 
-      <!-- 07 инфраструктура -->
+      <!-- 08 инфраструктура -->
       <article class="case case--cyan" data-type="auto">
         <div class="case__top">
-          <span class="case__num">07</span>
+          <span class="case__num">08</span>
+          <span class="tag tag--plat">Docker + Traefik</span>
           <span class="tag tag--live">в проде</span>
           <span class="tag">инфраструктура</span>
         </div>
@@ -548,6 +600,76 @@ p{margin:0}
           <span>8 лендингов</span><i>→</i><span>Traefik</span><i>→</i><span>общий lead-api</span><i>→</i><span>Telegram + CRM</span>
         </div>
         <ul class="stack"><li>Docker</li><li>Traefik</li><li>Nginx</li><li>Let's Encrypt</li><li>Linux / VPS</li></ul>
+      </article>
+
+    </div>
+  </section>
+
+
+  <section class="sec wrap" id="platforms">
+    <div class="sec__head">
+      <h2>Платформы и CMS</h2>
+      <p>На чём работаю и что именно на этом сделано. Без «владею всем» — только то, что реально запускал своими руками.</p>
+    </div>
+    <div class="cases">
+
+      <article class="case case--emerald">
+        <div class="case__top"><span class="tag tag--plat">Своя вёрстка, без CMS</span></div>
+        <h3>Когда нужен быстрый сайт, который ничего не стоит в месяц</h3>
+        <p class="qa__v" style="margin-top:14px">
+          HTML, CSS и JS руками. Так сделаны лендинг школы маникюра, сайт агентства, восемь нишевых посадочных
+          и эта страница. Нет абонентской платы конструктору, нет чужих правил и лишнего кода — первый экран
+          грузится за десятые доли секунды.
+        </p>
+      </article>
+
+      <article class="case case--violet">
+        <div class="case__top"><span class="tag tag--plat">WordPress + WooCommerce</span></div>
+        <h3>Когда нужен магазин или сайт, который клиент правит сам</h3>
+        <p class="qa__v" style="margin-top:14px">
+          Разворачиваю в Docker за обратным прокси, настраиваю адреса, HTTPS и постоянные ссылки —
+          то, на чём обычно ломается WordPress в подпапке. Каталог наполняю <strong>массовым импортом
+          через WP-CLI</strong>, а не руками через админку: 81 товар с ценами, категориями, изображениями
+          и характеристиками заливается за вечер и обновляется повторно тем же скриптом.
+        </p>
+      </article>
+
+      <article class="case case--gold">
+        <div class="case__top"><span class="tag tag--plat">1С-Битрикс</span></div>
+        <h3>Когда у бизнеса уже есть магазин на Битриксе</h3>
+        <p class="qa__v" style="margin-top:14px">
+          Здесь я честен: сайты на Битриксе с нуля пока не собирал — делал <strong>интеграцию
+          ИИ-консультанта в действующий магазин</strong> на этой платформе. Архитектура выбрана так,
+          чтобы не трогать учётную систему и не принимать оплату: бот консультирует по номенклатуре
+          и передаёт заявку менеджеру. Это быстрее согласуется и дешевле внедряется.
+        </p>
+      </article>
+
+      <article class="case case--cyan">
+        <div class="case__top"><span class="tag tag--plat">Node.js · Express · SQLite</span></div>
+        <h3>Когда нужен не сайт, а сервис</h3>
+        <p class="qa__v" style="margin-top:14px">
+          Приём заявок по API, своя мини-CRM на встроенном SQLite, интеграции с LLM.
+          Ставится на обычный VPS, работает без внешних баз и подписок.
+        </p>
+      </article>
+
+      <article class="case case--cyan">
+        <div class="case__top"><span class="tag tag--plat">Telegram · Telegraf</span></div>
+        <h3>Когда общение с клиентом идёт в мессенджере</h3>
+        <p class="qa__v" style="margin-top:14px">
+          Боты-консультанты, приёмники заявок и фоновые сканеры, которые работают часами
+          и не отваливаются по таймауту. Заявка из бота попадает в тот же приёмник, что и с сайта.
+        </p>
+      </article>
+
+      <article class="case case--emerald">
+        <div class="case__top"><span class="tag tag--plat">Docker · Traefik · nginx · Linux</span></div>
+        <h3>Инфраструктура, на которой всё это живёт</h3>
+        <p class="qa__v" style="margin-top:14px">
+          Несколько сайтов и сервисов на одной машине, HTTPS автоматом, каждый проект в своём контейнере.
+          Перед любой правкой на боевом сервере — бэкап с датой, чтобы откат занимал одну команду.
+        </p>
       </article>
 
     </div>
